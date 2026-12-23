@@ -2775,23 +2775,128 @@ html.gate-open .app-workspace { display: none; }
   font-weight: 700;
 }
 
-.gate-demo {
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
+/* Prominent one-click demo officer access (front and center on the gate) */
+.gate-demo-hero {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1.5px solid #93c5fd;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
-.gate-demo summary {
-  cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-muted);
+.gate-demo-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.gate-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gov-blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 4px 0;
+  white-space: nowrap;
 }
 
-.gate-demo .officer-cards-grid { margin-top: 10px; }
+.gate-demo-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gate-demo-grid {
+  gap: 12px;
+}
+
+.gate-demo-hero .officer-card-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 15px 40px 15px 16px;
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gate-demo-hero .officer-card-btn::after {
+  content: "\2192";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gov-blue);
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.gate-demo-hero .officer-card-btn:hover {
+  background: var(--gov-blue);
+  border-color: var(--gov-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.24);
+}
+
+.gate-demo-hero .officer-card-btn:hover::after {
+  color: #ffffff;
+  transform: translate(3px, -50%);
+}
+
+.gate-demo-hero .officer-card-badge {
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--gov-blue);
+}
+
+.gate-demo-hero .officer-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 1px 0;
+}
+
+.gate-demo-hero .officer-card-designation {
+  font-size: 11.5px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.gate-demo-hero .officer-card-btn:hover .officer-card-badge,
+.gate-demo-hero .officer-card-btn:hover .officer-card-name,
+.gate-demo-hero .officer-card-btn:hover .officer-card-designation {
+  color: #ffffff;
+}
+
+.gate-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.gate-or::before,
+.gate-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
 
 .gate-citizen-card {
   border-top: 4px solid #c2410c;
@@ -4189,6 +4294,16 @@ html.gate-open .app-workspace { display: none; }
   }
   .gate-card h1 {
     font-size: 20px;
+  }
+  .gate-demo-hero {
+    padding: 12px;
+  }
+  .gate-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .gate-demo-hero .officer-card-btn {
+    padding: 13px 40px 13px 14px;
   }
   .gate-grid-2 {
     grid-template-columns: minmax(0, 1fr);

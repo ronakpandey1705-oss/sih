@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=19" />
+  <link rel="stylesheet" href="/static/styles.css?v=20" />
   <script>
     // Show the sign-in gate before first paint when there is no officer session
     try { if (!localStorage.getItem("packsure_token")) document.documentElement.classList.add("gate-open"); }
@@ -65,6 +65,37 @@
       <section class="gate-card gate-auth-card" aria-labelledby="gateAuthTitle">
         <h1 id="gateAuthTitle">Officer Portal</h1>
         <p class="muted">Legal Metrology enforcement officers sign in to access inspections, audit findings and citizen complaints.</p>
+
+        <div class="gate-demo-hero" aria-label="Instant demo access">
+          <div class="gate-demo-kicker">
+            <span class="gate-demo-pill">Instant demo access</span>
+            <span class="gate-demo-hint">No password needed — pick an officer to enter the portal</span>
+          </div>
+          <div class="officer-cards-grid gate-demo-grid">
+            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="ronak.pandey@gmail.com">
+              <div class="officer-card-badge">LM-2026-001</div>
+              <div class="officer-card-name">Ronak Pandey</div>
+              <div class="officer-card-designation">Senior Enforcement Officer · New Delhi</div>
+            </button>
+            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="himanshu.verma@gmail.com">
+              <div class="officer-card-badge">LM-2026-002</div>
+              <div class="officer-card-name">Himanshu Verma</div>
+              <div class="officer-card-designation">Inspector · Western Zone, Mumbai</div>
+            </button>
+            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="vibha.pawar@yahoo.com">
+              <div class="officer-card-badge">LM-2026-003</div>
+              <div class="officer-card-name">Vibha Pawar</div>
+              <div class="officer-card-designation">Asst. Controller · Northern Zone, Chandigarh</div>
+            </button>
+            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="harsh.nagvekar@icloud.com">
+              <div class="officer-card-badge">LM-2026-004</div>
+              <div class="officer-card-name">Harsh Nagvekar</div>
+              <div class="officer-card-designation">Verification Specialist · Southern Zone, Bengaluru</div>
+            </button>
+          </div>
+        </div>
+
+        <p class="gate-or"><span>or sign in with your officer account</span></p>
 
         <div class="gate-tabs" role="tablist">
           <button type="button" class="gate-tab active" role="tab" aria-selected="true" data-gate-tab="signin">Sign In</button>
@@ -124,32 +155,6 @@
           <button type="submit" class="btn btn-primary gate-submit">Create Account</button>
           <p class="gate-switch">Already registered? <a href="#" data-gate-tab="signin">Sign in</a></p>
         </form>
-
-        <details class="gate-demo">
-          <summary>Demo officer access (1-click)</summary>
-          <div class="officer-cards-grid">
-            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="ronak.pandey@gmail.com">
-              <div class="officer-card-badge">LM-2026-001</div>
-              <div class="officer-card-name">Ronak Pandey</div>
-              <div class="officer-card-designation">National Directorate, New Delhi</div>
-            </button>
-            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="himanshu.verma@gmail.com">
-              <div class="officer-card-badge">LM-2026-002</div>
-              <div class="officer-card-name">Himanshu Verma</div>
-              <div class="officer-card-designation">Western Zone, Mumbai</div>
-            </button>
-            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="vibha.pawar@yahoo.com">
-              <div class="officer-card-badge">LM-2026-003</div>
-              <div class="officer-card-name">Vibha Pawar</div>
-              <div class="officer-card-designation">Northern Zone, Chandigarh</div>
-            </button>
-            <button type="button" class="officer-card-btn gate-demo-btn" data-officer-email="harsh.nagvekar@icloud.com">
-              <div class="officer-card-badge">LM-2026-004</div>
-              <div class="officer-card-name">Harsh Nagvekar</div>
-              <div class="officer-card-designation">Southern Zone, Bengaluru</div>
-            </button>
-          </div>
-        </details>
       </section>
 
       <section class="gate-card gate-citizen-card" aria-labelledby="gateCitizenTitle">
@@ -1598,6 +1603,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script src="/static/app.js?v=19"></script>
+  <script src="/static/app.js?v=20"></script>
 </body>
 </html>
