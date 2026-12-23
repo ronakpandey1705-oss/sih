@@ -5,15 +5,23 @@ services:
     region: singapore
     plan: free
     branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
     buildCommand: pip install -r backend/requirements.txt
     startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --limit-concurrency 10
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
-      - key: ENVIRONMENT
+      - key: APP_ENV
         value: production
       - key: CORS_ORIGINS
         value: "*"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
       - key: FLAGS_allocator_strategy
         value: naive_best_fit
       - key: FLAGS_fraction_of_cpu_memory_to_use
@@ -28,5 +36,3 @@ services:
         value: "1"
       - key: DISABLE_HEAVY_OCR
         value: "false"
-      - key: GROQ_MODEL
-        value: openai/gpt-oss-120b
